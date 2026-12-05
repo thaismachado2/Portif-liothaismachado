@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Thais Machado, estudante de Ciência da Computação.">
+  <title>Thais Machado | Portfólio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  </header>
+
+  <main>
+    <section id="sobre" class="secao apresentacao">
+      <h1>Thais Machado</h1>
+      <p class="subtitulo">Cursando Ciência da Computação</p>
+      <p>
+        Sou estudante de Ciência da Computação e atualmente trabalho como Operadora de F&amp;I
+        na Revemar Motocenter. Tenho interesse em tecnologia, inovação e desenvolvimento
+        profissional, buscando constantemente ampliar meus conhecimentos e adquirir novas experiências.
+      </p>
+    </section>
+
+    <section id="formacao" class="secao">
+      <h2>Formação e Cursos</h2>
+      <div class="cartoes">
+        <article class="cartao">
+          <h3>Formação</h3>
+          <p>Bacharelado em Ciência da Computação, com foco em lógica computacional,
+          resolução de problemas, banco de dados e desenvolvimento de software.</p>
+        </article>
+        <article class="cartao">
+          <h3>Cursos</h3>
+          <p>Pacote Office e capacitações em tecnologia, informática, programação
+          e desenvolvimento de sistemas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projetos" class="secao">
+      <h2>Projetos</h2>
+      <div class="filtros" role="group" aria-label="Filtrar projetos">
+        <button class="filtro ativo" data-filtro="todos">Todos</button>
+        <button class="filtro" data-filtro="web">Web</button>
+        <button class="filtro" data-filtro="logica">Lógica</button>
+      </div>
+      <div id="lista-projetos" class="cartoes"></div>
+    </section>
+
+    <section id="contato" class="secao">
+      <h2>Contato</h2>
+      <form id="form-contato" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome">
+        <span class="erro" id="erro-nome"></span>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="seu@email.com">
+        <span class="erro" id="erro-email"></span>
+
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" maxlength="300" placeholder="Escreva sua mensagem"></textarea>
+        <small id="contador">0/300</small>
+        <span class="erro" id="erro-mensagem"></span>
+
+        <button type="submit" class="btn-enviar">Enviar</button>
+        <p id="retorno" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; <span id="ano"></span> Thais Machado. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+/* ===== Variáveis (paleta de cores) ===== */
+:root {
+  --fundo: #f49898;
+  --cartao: #fff3f3;
+  --texto: #1f1f1f;
+  --destaque: #4a0000;
+  --borda: #4a0000;
+}
+body.escuro {
+  --fundo: #2a1414;
+  --cartao: #3b1e1e;
+  --texto: #f5e6e6;
+  --destaque: #f49898;
+  --borda: #f49898;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  transition: background .3s, color .3s;
+}
+h1, h2, h3 { color: var(--destaque); }
+a { color: var(--destaque); }
+
+/* ===== Cabeçalho / menu (Flexbox) ===== */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--fundo);
+  border-bottom: 2px solid var(--borda);
+}
+.menu {
+  max-width: 1000px; margin: auto; padding: 12px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.lista-menu { display: flex; gap: 28px; list-style: none; }
+.lista-menu a { text-decoration: none; font-weight: 600; }
+.lista-menu a:hover { text-decoration: underline; }
+.btn-menu { display: none; }
+.btn-menu, .btn-tema {
+  background: none; border: 2px solid var(--borda); color: var(--destaque);
+  border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 1rem;
+}
+
+/* ===== Seções ===== */
+.secao { max-width: 1000px; margin: auto; padding: 48px 20px; }
+.secao h2 { margin-bottom: 20px; }
+.apresentacao { text-align: center; }
+.foto {
+  width: 160px; height: 160px; object-fit: cover; border-radius: 50%;
+  border: 4px solid var(--borda); margin-bottom: 16px;
+}
+.subtitulo { font-size: 1.25rem; font-weight: 600; margin-bottom: 12px; }
+
+/* ===== Cartões (Grid) ===== */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.cartao {
+  background: var(--cartao); border: 2px solid var(--borda);
+  border-radius: 12px; padding: 20px;
+}
+.cartao h3 { margin-bottom: 8px; }
+
+/* ===== Filtros ===== */
+.filtros { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.filtro {
+  background: var(--cartao); color: var(--destaque);
+  border: 2px solid var(--borda); border-radius: 20px;
+  padding: 6px 16px; cursor: pointer; font-weight: 600;
+}
+.filtro.ativo { background: var(--destaque); color: var(--fundo); }
+
+/* ===== Formulário ===== */
+form {
+  display: flex; flex-direction: column; gap: 6px;
+  max-width: 560px; background: var(--cartao);
+  border: 2px solid var(--borda); border-radius: 12px; padding: 24px;
+}
+label { font-weight: 600; margin-top: 8px; }
+input, textarea {
+  padding: 10px; border: 2px solid var(--borda); border-radius: 8px;
+  font: inherit; background: #fff; color: #1f1f1f;
+}
+input.invalido, textarea.invalido { border-color: #c00000; }
+.erro { color: #c00000; font-size: .875rem; min-height: 1.2em; }
+body.escuro .erro { color: #ff9a9a; }
+#contador { align-self: flex-end; }
+.btn-enviar {
+  margin-top: 12px; padding: 12px; border: none; border-radius: 8px;
+  background: var(--destaque); color: var(--fundo);
+  font-weight: 700; font-size: 1rem; cursor: pointer;
+}
+.btn-enviar:hover { opacity: .85; }
+#retorno { font-weight: 600; }
+
+/* ===== Rodapé ===== */
+.rodape {
+  text-align: center; padding: 24px 20px;
+  border-top: 2px solid var(--borda);
+}
+
+/* ===== Responsivo (mobile) ===== */
+@media (max-width: 700px) {
+  .btn-menu { display: block; }
+  .menu { flex-wrap: wrap; gap: 10px; }
+  .lista-menu {
+    display: none; flex-direction: column; gap: 10px;
+    width: 100%; order: 3;
+  }
+  .lista-menu.aberto { display: flex; }
+  .secao { padding: 32px 16px; }
+}
